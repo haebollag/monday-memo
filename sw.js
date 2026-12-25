@@ -4,7 +4,7 @@
  *  - 오프라인일 때만 캐시에 남은 마지막 판을 보여 준다.
  *  - api.monday.com 등 외부(다른 origin) 요청과 POST 등 비-GET 요청은 절대 건드리지도, 캐싱하지도 않는다.
  */
-const CACHE = 'monday-memo-v1';
+const CACHE = 'monday-memo-v2';
 const PRECACHE = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
