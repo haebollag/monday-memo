@@ -32,6 +32,7 @@ html,body{height:100%;margin:0}
   --toast:#fff1cf; --toast-bd:#e3b45a;
   --errbg:#fbe4df; --errink:#8e2a20;
   --focus:#b06a22;
+  --pill-bg:#fffdf6; --pill-bd:#d6c5a8; --pill-ink:#4f4030;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -45,6 +46,7 @@ html,body{height:100%;margin:0}
     --toast:#3b301b; --toast-bd:#8a6a2d;
     --errbg:#3d211c; --errink:#ffb4a8;
     --focus:#e0a45a;
+    --pill-bg:#2a251e; --pill-bd:#5a4933; --pill-ink:#e0d3c0;
   }
 }
 body{
@@ -67,6 +69,17 @@ button,input,select{font-family:inherit}
   background:var(--topbar); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
 }
+.tb-left{display:flex; align-items:center; gap:6px; min-width:0}
+/* 업무 포털(work.haebollag.com) 복귀 — finance·hr 앱과 같은 필 모양 */
+.back{
+  position:relative; display:inline-flex; align-items:center; gap:4px; flex:none;
+  text-decoration:none; white-space:nowrap; font-size:12.5px; font-weight:750; line-height:1.45;
+  color:var(--pill-ink); background:var(--pill-bg); border:1px solid var(--pill-bd); border-radius:999px;
+  padding:6px 12px;
+}
+.back::after{content:""; position:absolute; inset:-7px 0}
+.back:hover{border-color:var(--focus); color:var(--ink)}
+.back:focus-visible{outline:2px solid var(--focus); outline-offset:1px}
 .brand{display:flex; align-items:center; gap:6px; min-width:0}
 .logo{display:grid; place-items:center; width:20px; height:20px; color:var(--orange); flex:0 0 auto}
 .brand h1{font-size:14px; margin:0; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
@@ -198,6 +211,7 @@ button,input,select{font-family:inherit}
   gap:8px; padding:9px 10px; background:var(--topbar);
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
 }
+.set-title{display:flex; align-items:center; gap:8px; min-width:0}
 .set-head h2{margin:0; font-size:14px; font-weight:800}
 .sheet{padding:10px 10px 20px}
 .welcome{
@@ -255,7 +269,9 @@ select{
 
 /* 좁은 폭(260~300px) */
 @media (max-width:300px){
-  .topbar{padding:7px 8px}
+  .topbar{padding:7px 8px; gap:4px}
+  .tb-left{gap:4px}
+  .back{padding:5px 8px; font-size:11.5px}
   .brand h1{font-size:13px}
   .updated{font-size:10px}
   .icon-btn{width:26px; height:26px}
@@ -329,10 +345,13 @@ details.fallback .steps{margin-top:6px}
 
 <div id="app">
   <header class="topbar">
-    <div class="brand">
-      <span class="logo" id="logo" aria-hidden="true"></span>
-      <h1>내 작업</h1>
-      <span class="count" id="countBadge" title="남은 작업">0</span>
+    <div class="tb-left">
+      <a class="back" id="backLink" href="https://work.haebollag.com">‹ 업무 포털</a>
+      <div class="brand">
+        <span class="logo" id="logo" aria-hidden="true"></span>
+        <h1>내 작업</h1>
+        <span class="count" id="countBadge" title="남은 작업">0</span>
+      </div>
     </div>
     <div class="top-right">
       <span class="updated" id="updated" title="마지막 갱신 시각">—</span>
@@ -353,7 +372,10 @@ details.fallback .steps{margin-top:6px}
 
   <section class="settings" id="settings" hidden aria-label="설정">
     <div class="set-head">
-      <h2>설정</h2>
+      <div class="set-title">
+        <a class="back" id="backLinkSettings" href="https://work.haebollag.com">‹ 업무 포털</a>
+        <h2>설정</h2>
+      </div>
       <button class="btn sm" id="setClose" type="button">← 메모장으로</button>
     </div>
     <div class="sheet">
