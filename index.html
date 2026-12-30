@@ -20,7 +20,7 @@
 /* ───────────────────────── 기본/테마 ───────────────────────── */
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;min-width:0;max-width:100%;overflow-x:hidden}
 :root{
   --bg:#f4ecdc; --bg2:#fbf6ea; --card:#fffdf6; --card-hover:#fffaf0;
   --ink:#3b3020; --ink2:#6c5f4a; --muted:#9b8d76;
@@ -57,7 +57,7 @@ body{
 }
 #app{
   position:relative; display:flex; flex-direction:column;
-  height:100vh; height:100dvh; overflow:hidden;
+  height:100vh; height:100dvh; min-width:0; width:100%; max-width:100%; overflow:hidden;
   background:var(--bg); color:var(--ink);
 }
 button,input,select{font-family:inherit}
@@ -69,7 +69,8 @@ button,input,select{font-family:inherit}
   background:var(--topbar); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
 }
-.tb-left{display:flex; align-items:center; gap:6px; min-width:0}
+.tb-left{display:flex; align-items:center; gap:6px; min-width:0; flex:0 1 auto}
+.bk-w{display:inline}
 /* 업무 포털(work.haebollag.com) 복귀 — finance·hr 앱과 같은 필 모양 */
 .back{
   position:relative; display:inline-flex; align-items:center; gap:4px; flex:none;
@@ -80,16 +81,17 @@ button,input,select{font-family:inherit}
 .back::after{content:""; position:absolute; inset:-7px 0}
 .back:hover{border-color:var(--focus); color:var(--ink)}
 .back:focus-visible{outline:2px solid var(--focus); outline-offset:1px}
-.brand{display:flex; align-items:center; gap:6px; min-width:0}
+.brand{display:flex; align-items:center; gap:6px; min-width:0; flex:0 1 auto; overflow:hidden}
 .logo{display:grid; place-items:center; width:20px; height:20px; color:var(--orange); flex:0 0 auto}
-.brand h1{font-size:14px; margin:0; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.brand h1{font-size:14px; margin:0; font-weight:800; letter-spacing:-.01em; white-space:nowrap; flex:0 0 auto}
 .count{
-  min-width:20px; padding:0 6px; text-align:center; border-radius:999px;
+  flex:0 0 auto; min-width:20px; padding:0 6px; text-align:center; border-radius:999px;
   background:var(--chip-on); color:var(--chip-on-ink);
   font-size:11px; font-weight:700; line-height:18px; font-variant-numeric:tabular-nums;
 }
-.top-right{display:flex; align-items:center; gap:1px; min-width:0}
+.top-right{display:flex; align-items:center; gap:1px; min-width:0; flex:0 0 auto}
 .updated{
+  flex:0 1 auto; min-width:0;
   font-size:10.5px; color:var(--muted); white-space:nowrap; margin-right:2px;
   font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis;
 }
@@ -106,8 +108,11 @@ button,input,select{font-family:inherit}
 /* ───────────────────────── 필터 칩 ───────────────────────── */
 .chips{
   flex:0 0 auto; display:flex; flex-wrap:nowrap; align-items:center;
-  gap:5px; padding:8px 10px 2px; overflow:hidden; min-width:0;
+  gap:5px; padding:8px 10px 4px; min-width:0; max-width:100%;
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain; scrollbar-width:none; -ms-overflow-style:none;
 }
+.chips::-webkit-scrollbar{display:none}
 .chip{
   appearance:none; border:1px solid var(--line); background:var(--chip); color:var(--ink2);
   border-radius:999px; padding:5px 9px; font-size:12px; font-weight:600;
@@ -144,16 +149,17 @@ button,input,select{font-family:inherit}
 .c-title{
   font-weight:700; font-size:13px; line-height:1.35; margin:0 0 3px;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
-  overflow:hidden; overflow-wrap:anywhere;
+  overflow:hidden; overflow-wrap:anywhere; word-break:keep-all;
 }
 .c-title .sub-arrow{color:var(--muted); font-weight:600; margin-right:4px}
 .c-meta{
-  display:flex; align-items:center; flex-wrap:nowrap; min-width:0;
-  font-size:10.5px; color:var(--ink2); line-height:1.3; white-space:nowrap;
+  display:flex; align-items:center; flex-wrap:wrap; column-gap:0; row-gap:2px; min-width:0; max-width:100%;
+  font-size:10.5px; color:var(--ink2); line-height:1.3; white-space:normal;
 }
-.c-meta .sep{margin:0 4px; color:var(--muted); opacity:.65; flex:0 0 auto}
-.c-meta .m-board{flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; font-weight:600}
-.c-meta .m-date,.c-meta .m-state,.c-meta .m-prio{flex:0 0 auto}
+.c-meta .sep{margin:0 4px; color:var(--muted); opacity:.65; flex:0 0 auto; align-self:center}
+.c-meta .m-board{flex:0 1 auto; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600}
+.c-meta .m-date,.c-meta .m-prio{flex:0 0 auto; white-space:nowrap}
+.c-meta .m-state{flex:0 1 auto; min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere}
 .m-date.overdue{color:var(--red); font-weight:700}
 .m-date.today{color:var(--orange); font-weight:700}
 .m-prio.high{color:var(--red); font-weight:700}
@@ -182,8 +188,9 @@ button,input,select{font-family:inherit}
 .err{
   margin:0 0 8px; padding:8px 10px; border-radius:10px;
   background:var(--errbg); color:var(--errink); font-size:11.5px; line-height:1.45;
-  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
 }
+.err > span{min-width:0; flex:1 1 140px; overflow-wrap:anywhere}
 .err button{flex:0 0 auto}
 .empty{text-align:center; padding:26px 10px 10px; color:var(--muted); font-size:12px; line-height:1.6}
 .empty .eicon{display:block; margin:0 auto 8px; opacity:.8}
@@ -193,12 +200,14 @@ button,input,select{font-family:inherit}
 
 /* ───────────────────────── 하단 상태 바 ───────────────────────── */
 .statusbar{
-  flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:6px;
+  flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 6px;
   padding:6px 10px; border-top:1px solid var(--line); background:var(--topbar);
-  font-size:10.5px; color:var(--muted); white-space:nowrap;
+  font-size:10.5px; color:var(--muted); white-space:normal;
   font-variant-numeric:tabular-nums; min-width:0;
 }
 .sb-l{display:flex; align-items:center; gap:5px; min-width:0}
+.sb-l,.sb-next,.sb-calls{white-space:nowrap}
+.sb-next{min-width:0; overflow:hidden; text-overflow:ellipsis}
 .sb-mode{overflow:hidden; text-overflow:ellipsis; color:var(--ink2); font-weight:600}
 .dot{width:7px; height:7px; border-radius:50%; background:var(--green); flex:0 0 auto}
 .dot.off{background:var(--blue)}
@@ -208,11 +217,12 @@ button,input,select{font-family:inherit}
 .settings{position:absolute; inset:0; z-index:30; background:var(--bg); overflow-y:auto; overflow-x:hidden}
 .set-head{
   position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between;
-  gap:8px; padding:9px 10px; background:var(--topbar);
+  gap:8px; padding:9px 10px; background:var(--topbar); min-width:0;
   backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
 }
-.set-title{display:flex; align-items:center; gap:8px; min-width:0}
-.set-head h2{margin:0; font-size:14px; font-weight:800}
+.set-title{display:flex; align-items:center; gap:8px; min-width:0; flex:0 1 auto; overflow:hidden}
+.set-head h2{margin:0; font-size:14px; font-weight:800; white-space:nowrap}
+.set-head #setClose{flex:0 0 auto}
 .sheet{padding:10px 10px 20px}
 .welcome{
   margin:0 0 10px; padding:10px 12px; border-radius:12px;
@@ -267,26 +277,76 @@ select{
 .check{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink2); cursor:pointer}
 .check input{accent-color:var(--orange); width:14px; height:14px; margin:0}
 
-/* 좁은 폭(260~300px) */
+/* ───────────────────────── 좁은 폭(가로 240~420px) 대응 ───────────────────────── */
+/* 420px 이하: 카드 메타(보드·날짜·상태·우선순위)는 점 구분자 대신 간격으로 줄바꿈 */
+@media (max-width:420px){
+  .c-meta{column-gap:8px; row-gap:3px}
+  .c-meta .sep{display:none}
+  .c-meta .m-board{flex:1 1 100%}
+}
+/* 360px 이하: 여백·간격을 한 단계 축소 */
+@media (max-width:360px){
+  .topbar{padding:7px 9px; gap:5px}
+  .tb-left{gap:5px}
+  .back{padding:5px 10px; font-size:12px}
+  .brand{gap:5px}
+  .chips{padding:7px 9px 4px; gap:4px}
+  .chip{padding:4px 8px; font-size:11.5px}
+  .list{padding:7px 9px 12px}
+  .card{padding:8px 9px 7px 14px}
+  .statusbar{padding:5px 9px}
+  .set-head{padding:8px 9px; gap:6px}
+  .sheet{padding:9px 9px 18px}
+  .sec{padding:9px 10px}
+}
+/* 340px 이하: 갱신 시각 숨김, 포털 필은 '‹ 포털'로 간결하게 */
+@media (max-width:340px){
+  .updated{display:none}
+  .bk-w{display:none}
+  .brand h1{font-size:13.5px}
+  .icon-btn{width:27px; height:27px}
+  .c-title{font-size:12.5px}
+  .c-meta{font-size:10px}
+  .statusbar{font-size:10px}
+  .set-head h2{font-size:13.5px}
+}
+/* 300px 이하: 아이콘·여백 최소 */
 @media (max-width:300px){
-  .topbar{padding:7px 8px; gap:4px}
+  .topbar{padding:6px 8px; gap:4px}
   .tb-left{gap:4px}
   .back{padding:5px 8px; font-size:11.5px}
+  .brand{gap:4px}
   .brand h1{font-size:13px}
-  .updated{font-size:10px}
+  .logo{width:18px; height:18px}
   .icon-btn{width:26px; height:26px}
-  .chips{gap:4px; padding:7px 8px 2px}
+  .chips{gap:4px; padding:7px 8px 4px}
   .chip{padding:4px 7px; font-size:11px; gap:3px}
   .chip .cn{font-size:10px; padding:0 4px; min-width:14px; line-height:14px}
   .list{padding:7px 8px 12px}
   .card{padding:8px 8px 7px 13px}
-  .c-title{font-size:12.5px}
-  .c-meta{font-size:10px}
-  .c-meta .sep{margin:0 3px}
-  .statusbar{padding:5px 8px; font-size:10px}
+  .c-title{font-size:12px}
+  .statusbar{padding:5px 8px}
   .sheet{padding:8px 8px 18px}
   .sec{padding:9px 9px}
   .steps{font-size:11px}
+  .set-head{padding:7px 8px; gap:5px}
+  .set-head h2{font-size:13px}
+  .set-head .btn.sm{padding:5px 7px; font-size:10.5px}
+}
+/* 260px 이하: 로고 아이콘 숨기고 최소 폭 */
+@media (max-width:260px){
+  .logo{display:none}
+  .icon-btn{width:25px; height:25px}
+  .topbar{padding:6px 7px}
+  .chips{padding:7px 7px 4px}
+  .list{padding:7px 7px 12px}
+  .statusbar{padding:5px 7px}
+  .sheet{padding:8px 7px 18px}
+  .set-head{padding:7px 7px}
+}
+/* 넓은 PC 화면: 메모장 열을 760px로 잡아 가운데 정렬 */
+@media (min-width:820px){
+  #app{max-width:760px; margin:0 auto}
 }
 </style>
 <style>
@@ -315,7 +375,7 @@ details.fallback .steps{margin-top:6px}
 .ig-steps b{display:block; font-weight:700; overflow-wrap:anywhere; word-break:keep-all}
 .ig-sub{display:block; margin-top:2px; font-size:12.5px; color:var(--muted); font-weight:500; line-height:1.45; word-break:keep-all}
 .ig-note{margin:0 0 14px; font-size:12px; color:var(--muted); line-height:1.5; word-break:keep-all}
-.ig-actions{display:flex; align-items:center; gap:8px}
+.ig-actions{display:flex; align-items:center; flex-wrap:wrap; gap:8px}
 .ig-never{flex:none; border:0; background:transparent; color:var(--muted); font-size:12.5px; font-weight:600; text-decoration:underline; text-underline-offset:2px; padding:10px 4px; cursor:pointer; font-family:inherit}
 .ig-ok{flex:1; min-height:48px; border:0; border-radius:13px; background:var(--chip-on); color:var(--chip-on-ink); font-size:15px; font-weight:700; cursor:pointer; font-family:inherit}
 .ig-x:focus-visible,.ig-never:focus-visible,.ig-ok:focus-visible{outline:none; box-shadow:0 0 0 3px var(--focus)}
@@ -346,7 +406,7 @@ details.fallback .steps{margin-top:6px}
 <div id="app">
   <header class="topbar">
     <div class="tb-left">
-      <a class="back" id="backLink" href="https://work.haebollag.com">‹ 업무 포털</a>
+      <a class="back" id="backLink" href="https://work.haebollag.com" aria-label="업무 포털로 돌아가기">‹ <span class="bk-w">업무 </span>포털</a>
       <div class="brand">
         <span class="logo" id="logo" aria-hidden="true"></span>
         <h1>내 작업</h1>
@@ -373,7 +433,7 @@ details.fallback .steps{margin-top:6px}
   <section class="settings" id="settings" hidden aria-label="설정">
     <div class="set-head">
       <div class="set-title">
-        <a class="back" id="backLinkSettings" href="https://work.haebollag.com">‹ 업무 포털</a>
+        <a class="back" id="backLinkSettings" href="https://work.haebollag.com" aria-label="업무 포털로 돌아가기">‹ <span class="bk-w">업무 </span>포털</a>
         <h2>설정</h2>
       </div>
       <button class="btn sm" id="setClose" type="button">← 메모장으로</button>
