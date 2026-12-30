@@ -891,7 +891,7 @@ var Q_META = 'query MMMeta {\n' +
   '  }\n' +
   '}';
 
-var Q_ITEMS = 'query MMItems($boardId: ID!, $cursor: String, $cols: [String]) {\n' +
+var Q_ITEMS = 'query MMItems($boardId: ID!, $cursor: String, $cols: [String!]) {\n' +
   '  boards(ids: [$boardId]) {\n' +
   '    items_page(limit: 100, cursor: $cursor) {\n' +
   '      cursor\n      items {\n        id\n        name\n        state\n        group { id title }\n' +
